@@ -10,7 +10,7 @@ One the top level,  the structure of this codebase looks like:
 └── ...
 ```
 The main project code is under `bluefog` folder, `examples` folder contains the usage code for users, (served as e2e test as well) and `test` folder for test of course.
-Overall, our repository shares a very similar organization like [horovod](https://github.com/horovod/horovod) repository.
+Overall, our repository shares a very similar organization like [horovod](https://github.com/horovod/horovod) repository. FYI, in the future, we will put all documentation into a website [here](https://ybc1991.github.io/bluefog/index.html).
 
 # Code Architecture
 The main project/code is located under `bluefog`, which is composed of two folders `common` and `torch` (now). We plan to support simple API at least for `pytorch` and `tensorflow` frameworks. So `torch` and `tensorflow` fold implement the adaptor for the tensor operations under pytorch and tensorflow respectively. `common` folder includes the common functions, such as MPI communication, Background processing thread, etc., because those operations are the same for any frameworks.
