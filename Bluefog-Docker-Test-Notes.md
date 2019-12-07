@@ -1,0 +1,19 @@
+## Run on Single Machine
+```
+$ sudo docker run -it --gpus all bluefog:latest
+root@Gyes:/examples# horovodrun -np 4 -H localhost:4 python ./blue-fog-examples/pytorch_cifar10_resnet.py {--no-bluefog}
+```
+Add additional argument --no-bluefog to disable bluefog and use horovod instead.
+
+## Run on Multiple Machines
+In slave:
+```
+$ sudo docker run -it --gpus all --network=host -v /mnt/share/ssh:/root/.ssh bluefog:latest
+$ /usr/sbin/sshd -p 40000
+```
+In master:
+```
+$ sudo docker run -it --gpus all --network=host -v /mnt/share/ssh:/root/.ssh bluefog:latest
+$ ssh labg -p 40000 date
+$ horovodrun -np 8 -H localhost:4,labg:4 -p 40000 python ./blue-fog-examples/pytorch_mnist.py {--epochs=3} {--no-bluefog}
+```
