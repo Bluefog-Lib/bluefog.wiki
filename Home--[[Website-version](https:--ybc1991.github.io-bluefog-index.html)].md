@@ -1,4 +1,4 @@
-## Welcome to the bluefog wiki! Also, you can find the website version [here](https://ybc1991.github.io/bluefog/index.html).
+## Overview
 
 One the top level,  the structure of this codebase looks like:
 ```bash
