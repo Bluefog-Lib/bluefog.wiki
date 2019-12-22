@@ -5,6 +5,7 @@
 
 # System-related papers
 1. Efficient Processing of Deep Neural Networks ([link](http://eyeriss.mit.edu/2019_neurips_tutorial.pdf))
+2. Demystifying Parallel and Distributed Deep Learning ([Github](https://arxiv.org/abs/1802.09941))
 
 # Implementation/code related
 1. Horovod ([github](https://github.com/horovod/horovod))
