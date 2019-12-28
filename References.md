@@ -2,7 +2,7 @@
 1. AD-PSGD: Asynchronous Decentralized Parallel Stochastic Gradient Descent ([arxiv](https://arxiv.org/abs/1710.06952))
 2. SPG: Stochastic Gradient Push for Distributed Deep Learning ([arxiv](https://arxiv.org/abs/1811.10792))
 3. MATCHA: Speeding Up Decentralized SGD via Matching Decomposition Sampling ([arxiv](https://arxiv.org/abs/1905.09435))
-4. Elastic-SGD: Deep learning with Elastic Averaging SGD ([arxiv](https://arxiv.org/pdf/1412.6651.pdf))
+4. Elastic-SGD: Deep learning with Elastic Averaging SGD ([arxiv](https://arxiv.org/abs/1412.6651.pdf))
 
 # System-related papers
 1. Efficient Processing of Deep Neural Networks ([link](http://eyeriss.mit.edu/2019_neurips_tutorial.pdf))
