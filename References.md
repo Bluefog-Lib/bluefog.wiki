@@ -12,3 +12,7 @@
 1. Horovod ([github](https://github.com/horovod/horovod))
 2. BytePS ([github](https://github.com/bytedance/byteps))
 3. Rabit  ([github](https://github.com/dmlc/rabit))
+
+# Github Awesome Series
+1. Awesome distributed systems ([github](https://github.com/theanalyst/awesome-distributed-systems))
+2. Awesome distributed deep learning ([github](https://github.com/bharathgs/Awesome-Distributed-Deep-Learning))
