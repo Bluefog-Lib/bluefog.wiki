@@ -1,7 +1,13 @@
 Please follow the listed steps to start the development. 
 
-## 0. Check your development environment.
-Due to limited time and the preliminary phase of this project, we didn't extensively test our project on the various environments. In order to avoid some potential pitfall, please make sure that `python>=3.7` and `gcc>=4.0` and supporting `std=C++11` in your development environment. We recommend using [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) as python environment control.  Also, prefer to use Mac OS or Linux-base system. Lastly, we relied on the MPI implementation, please install `open-mpi>=4.0` [[Download](https://www.open-mpi.org/software/ompi/v4.0/) and [Instruction](https://www.open-mpi.org/faq/?category=building#easy-build)]. (MPI-CH may be fine but not tested yet.) 
+## 0. Check your development environment. (No GPU version)
+Due to limited time and the preliminary phase of this project, we didn't extensively test our project on the various environments. In order to avoid some potential pitfall, please make sure that `python>=3.7` and `gcc>=4.0` and supporting `std=C++11` in your development environment. We recommend using [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) as python environment control.  Also, prefer to use Mac OS or Linux-base system. Lastly, we relied on the MPI implementation, please install `open-mpi>=4.0` [[Download](https://www.open-mpi.org/software/ompi/v4.0/) and [Instruction](https://www.open-mpi.org/faq/?category=building#easy-build)]. (MPI-CH may be fine but not fully tested yet.)
+
+### 0.1. If your development environment have GPUs (Optional)
+In order to get full support of GPU, you have to install [CUDA](https://developer.nvidia.com/cuda-downloads) )(>=10.0) and install `pytorch` and/or `tensorflow` with the GPU support version. To maximize the efficiency of GPU and MPI, we implementation assumes the MPI installed is GPU-aware if GPU is available. It will avoid the extra cost that copy and moving the data from the GPU and host memory, i.e. the address of GPU location can be used directly. However, if MPI built is not GPU-aware, there will be a segmentation fault. To do that, you can call this command after the download of OpenMPI:
+```bash
+ ./configure --prefix={YOUR_OWN_PREFIX} --with-cuda
+```
 
 WARNING: Making sure that there is only one MPI implementation is installed on your machine. 
 
