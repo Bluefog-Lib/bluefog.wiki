@@ -13,6 +13,10 @@
 2. BytePS ([github](https://github.com/bytedance/byteps))
 3. Rabit  ([github](https://github.com/dmlc/rabit))
 
+# GPU-Aware MPI
+1. OpenMPI FAQ ([Link](http://mvapich.cse.ohio-state.edu/userguide/gdr/#_multiple_gpu_multiple_hca))
+2. MVAPICH ([link](http://mvapich.cse.ohio-state.edu/userguide/gdr/#_multiple_gpu_multiple_hca))
+
 # Github Awesome Series
 1. Awesome distributed systems ([github](https://github.com/theanalyst/awesome-distributed-systems))
 2. Awesome distributed deep learning ([github](https://github.com/bharathgs/Awesome-Distributed-Deep-Learning))
