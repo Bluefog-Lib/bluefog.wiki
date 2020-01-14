@@ -10,7 +10,7 @@ For easier testing in the docker environment, it is better to mount the host dir
 docker container. Running the following command under root folder to mount the bluefog folder:
 ```
 $ sudo docker run -it --gpus all --name devtest \
-   --mount type=bind,source="$(pwd)",target=/bluefog bluefog:latest
+   --mount type=bind,source="$(pwd)",target=/bluefog bluefog:devel
 ```
 
 Remember to remove the devtestcontainer if you need it
