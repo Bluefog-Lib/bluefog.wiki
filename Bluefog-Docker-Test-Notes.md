@@ -5,6 +5,19 @@ root@Gyes:/examples# horovodrun -np 4 -H localhost:4 python ./blue-fog-examples/
 ```
 Add additional argument --no-bluefog to disable bluefog and use horovod instead.
 
+## Run for testing under Docker Container
+For easier testing in the docker environment, it is better to mount the host directory into
+docker container. Running the following command under root folder to mount the bluefog folder:
+```
+$ sudo docker run -it --gpus all --name devtest \
+   --mount type=bind,source="$(pwd)",target=/bluefog bluefog:latest
+```
+
+Remember to remove the devtestcontainer if you need it
+```
+$ sudo docker container rm devtest
+```
+
 ## Run on Multiple Machines
 In slave:
 ```
