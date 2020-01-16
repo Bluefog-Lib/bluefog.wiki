@@ -7,7 +7,11 @@ Add additional argument --no-bluefog to disable bluefog and use horovod instead.
 
 ## Run for testing under Docker Container
 For easier testing in the docker environment, it is better to mount the host directory into
-docker container. Running the following command under root folder to mount the bluefog folder:
+docker container. To build the test docker image (you may not need to run unless it is the firt time):
+```
+$ sudo docker build -t bluefog:devel . -f dockerfile.gpu.test
+``` 
+Running the following command under root folder to mount the bluefog folder:
 ```
 $ sudo docker run -it --gpus all --name devtest \
    --mount type=bind,source="$(pwd)",target=/bluefog bluefog:devel
