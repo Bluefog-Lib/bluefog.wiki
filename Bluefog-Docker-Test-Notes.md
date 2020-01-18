@@ -23,7 +23,7 @@ $ sudo docker container rm devtest
 ```
 
 ## Run for testing under Docker Container (CPU)
-It is similar approach like GPU version:
+It takes a similar approach like GPU version:
 ```
 $ sudo docker build -t bluefog:cpu_devel . -f dockerfile.cpu.test
 ``` 
