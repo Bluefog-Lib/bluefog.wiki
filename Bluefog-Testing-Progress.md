@@ -26,7 +26,7 @@ The symbol `S(multi)` means it succeeds on multiple machines case. `S(single)` m
 
 |                       | Open MPI > 4.0| Open MPI < 2.0  | MVAPICH | Others |
 | ----------------------|:-------------:| ---------------:|------:| ------:|
-| 3 Collective Ops      |   S(multi)   | S(multi)    |  Unkown  | Unknown |
+| 3 Collective Ops      |   S(multi) & allgather(failed)   | S(multi) & allgather(failed)    |  Unkown  | Unknown |
 | Neig. Collective Ops  |   F(Seg Err)      |  F(Seg Err)   |  Unkown  | Unkown |
 | One-Sided Comm.       |   F(Not support)   |  F(Seg Err)  |    Unkown |  Unkown |
 
