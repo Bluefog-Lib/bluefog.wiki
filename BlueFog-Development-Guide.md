@@ -18,7 +18,9 @@ pip install -e . --verbose
 ```
 The -e means [“editable”](https://pip.pypa.io/en/stable/reference/pip_install/#editable-installs), so changes you make to files in the bluefog directory will take effect without reinstalling the package. In contrast, if you do python setup.py install, files will be copied from the bluefog directory to a directory of Python packages (often something like `/home/{USER}/anaconda3/lib/python3.7/site-packages/bluefog`). This means that changes you make to files in the bluefog directory will not have any effect.
 
-## 2. Build customer C extension
+## 2. Build customer C extension (Optional)
+Note: By default, the above `pip install` command already included the building C extension step. Following is a more detailed explanation for that.
+
 We heavily relied on the C extension in this project. Unlike python file, whenever you modified the C files, you have to re-compile it and generate the shared library out.
 ```bash
 python setup.py build_ext -i
@@ -30,14 +32,12 @@ To check the setup and build is correct or not, run
 ```
 make test
 ```
-to see if all tests can pass or not. So far the test is based on python implementation, in order to test your c extension is built correctly, please run 
+to see if all tests can pass or not. It tests all cases. If you want to test some particular cases, you can run the command like
 ```bash
-BLUEFOG_LOG_LEVEL=debug mpirun -n 2 python bluefog/torch/c_hello_world.py
+BLUEFOG_LOG_LEVEL=debug bfrun -np 4 pytest -s test/torch_win_ops_test.py::WinOpsTests:test_func
 ```
-as well. Currently, we are in the phase of transferring from python implementation into C++ implementation. We still keep both implementations. By default, we use C++ implementation. If you want to use python implementation, just set the environment variable:
-```
-export BLUEFOG_PY_IMPL=1
-```
+where the environment variable `BLUEFOG_LOG_LEVEL=debug` changes the print logs in C++ from default `error` level to `debug` level, `-s` is the flag in `pytest` to disable capturing the logs, and the pattern for test path is `file_path::ClassName::FuncName`.
+
 
 ## 4. Code Style And Lint
 It is important to keep the code style and lint consistent throughout the whole project. 
