@@ -29,8 +29,8 @@ $ sudo docker build -t bluefog_cpu:devel . -f dockerfile.cpu.test
 ``` 
 Running the following command under root folder to mount the bluefog folder:
 ```
-$ sudo docker run -it --name devtest --mount type=bind,source="$(pwd)",target=/bluefog \
-   bluefog_cpu:devel
+$ sudo docker run -it --mount type=bind,source="$(pwd)",target=/bluefog \
+   --name devtest bluefog_cpu:devel
 ```
 
 Remember to remove the devtestcontainer if you need it
