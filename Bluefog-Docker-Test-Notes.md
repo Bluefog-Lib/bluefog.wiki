@@ -25,12 +25,12 @@ $ sudo docker container rm devtest
 ## Run for testing under Docker Container (CPU)
 It takes a similar approach like GPU version:
 ```
-$ sudo docker build -t bluefog:cpu_devel . -f dockerfile.cpu.test
+$ sudo docker build -t bluefog_cpu:devel . -f dockerfile.cpu.test
 ``` 
 Running the following command under root folder to mount the bluefog folder:
 ```
-$ sudo docker run -it --gpus all --name devtest \
-   --mount type=bind,source="$(pwd)",target=/bluefog bluefog:cpu_devel
+$ sudo docker run -it --name devtest --mount type=bind,source="$(pwd)",target=/bluefog \
+   bluefog_cpu:devel
 ```
 
 Remember to remove the devtestcontainer if you need it
