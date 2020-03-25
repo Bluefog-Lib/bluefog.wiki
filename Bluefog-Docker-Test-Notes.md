@@ -6,6 +6,8 @@ root@Gyes:/examples# horovodrun -np 4 -H localhost:4 python ./blue-fog-examples/
 Add additional argument --no-bluefog to disable bluefog and use horovod instead.
 
 ## Run for testing under Docker Container (GPU)
+**WARNING: you have to use privileged mode to run the docker, otherwise all win_ops would not be able to execute correctly.**
+
 For easier testing in the docker environment, it is better to mount the host directory into
 docker container. To build the test docker image (you may not need to run unless it is the firt time):
 ```
@@ -13,7 +15,7 @@ $ sudo docker build -t bluefog:devel . -f dockerfile.gpu.test
 ``` 
 Running the following command under root folder to mount the bluefog folder:
 ```
-$ sudo docker run -it --gpus all --name devtest \
+$ sudo docker run --privileged -it --gpus all --name devtest \
    --mount type=bind,source="$(pwd)",target=/bluefog bluefog:devel
 ```
 
@@ -29,7 +31,7 @@ $ sudo docker build -t bluefog_cpu:devel . -f dockerfile.cpu.test
 ``` 
 Running the following command under root folder to mount the bluefog folder:
 ```
-$ sudo docker run -it --mount type=bind,source="$(pwd)",target=/bluefog \
+$ sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/bluefog \
    --name devtest bluefog_cpu:devel
 ```
 
