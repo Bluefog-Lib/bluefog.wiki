@@ -27,8 +27,8 @@ The symbol `S(multi)` means it succeeds on multiple machines case. `S(single)` m
 |                       | Open MPI > 4.0| Open MPI < 2.0  | MVAPICH | Others |
 | ----------------------|:-------------:| ---------------:|------:| ------:|
 | 3 Collective Ops      |   S(multi)    | S(multi)     |  Unkown  | Unknown |
-| Neig. Collective Ops  |   S(single)     |  S(single)   |  Unkown  | Unkown |
-| One-Sided Comm.       |   N/A(Not support)   |  F(Seg Err)  |    Unkown |  Unkown |
+| Neig. Collective Ops  |   S(mutli)   |  S(multi)   |  Unkown  | Unkown |
+| One-Sided Comm.       |   S(multi, cpu)   |  S(multi, cpu)  |    Unkown |  Unkown |
 
 
 * Tensorflow Library
