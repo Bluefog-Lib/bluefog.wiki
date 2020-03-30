@@ -18,6 +18,11 @@ pip install -e . --verbose
 ```
 The -e means [“editable”](https://pip.pypa.io/en/stable/reference/pip_install/#editable-installs), so changes you make to files in the bluefog directory will take effect without reinstalling the package. In contrast, if you do python setup.py install, files will be copied from the bluefog directory to a directory of Python packages (often something like `/home/{USER}/anaconda3/lib/python3.7/site-packages/bluefog`). This means that changes you make to files in the bluefog directory will not have any effect.
 
+First time to pull third_party submodules, please run:
+```
+git submodule update --init --recursive
+```
+
 ## 2. Build customer C extension (Optional)
 Note: By default, the above `pip install` command already included the building C extension step. Following is a more detailed explanation for that.
 
