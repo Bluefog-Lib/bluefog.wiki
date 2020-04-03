@@ -13,6 +13,7 @@
 1. Horovod ([github](https://github.com/horovod/horovod))
 2. BytePS ([github](https://github.com/bytedance/byteps))
 3. Rabit  ([github](https://github.com/dmlc/rabit))
+4. Stochastic Gradient Push ([github](https://github.com/facebookresearch/stochastic_gradient_push))
 
 # GPU-Aware MPI
 1. OpenMPI FAQ ([Link](http://mvapich.cse.ohio-state.edu/userguide/gdr/#_multiple_gpu_multiple_hca))
