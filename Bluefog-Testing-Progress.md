@@ -9,7 +9,7 @@ The symbol `S(multi)` means it succeeds on multiple machines case. `S(single)` m
 | ----------------------|:-------------:| ---------------:|------:| ------:|
 | 3 Collective Ops      |   S(multi)   |   S(multi)  |  S(single)  | Unknown |
 | Neig. Collective Ops  |   S(multi)  |  S(multi)   |  S(single)  | Unknown |
-| One-Sided Comm.       |   S(single)  |   S(single)  |  F(unclear)  | Unknown |
+| One-Sided Comm.       |   S(single)  |   S(single)  |  S(single)  | Unknown |
 
 
 * Tensorflow Library
