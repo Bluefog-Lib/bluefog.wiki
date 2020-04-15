@@ -49,8 +49,8 @@ $ /usr/sbin/sshd -p 40000
 ```
 In master:
 ```
-$ sudo docker run -it --gpus all --network=host -v /mnt/share/ssh:/root/.ssh  \
-   --mount type=bind,source="$(pwd)",target=/bluefog bluefog:devel
+$ sudo docker run -it --gpus all --privileged --network=host -v /mnt/share/ssh:/root/.ssh  \
+   --mount type=bind,source="$(pwd)",target=/bluefog bluefog_gpu:devel
 $ ssh labg -p 40000 date
-$ horovodrun -np 8 -H localhost:4,labg:4 -p 40000 python examples/pytorch_mnist.py {--epochs=3} {--no-bluefog}
+$ bfrun -np 8 -H localhost:4,labg:4 -p 40000 python examples/pytorch_mnist.py {--epochs=3} {--no-bluefog}
 ```
