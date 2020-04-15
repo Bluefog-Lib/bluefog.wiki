@@ -43,8 +43,8 @@ $ sudo docker container rm bluefog_cpu_devtest
 ## Run on Multiple Machines
 In slave:
 ```
-$ sudo docker run -it --gpus all --network=host -v /mnt/share/ssh:/root/.ssh \
-   --mount type=bind,source="$(pwd)",target=/bluefog bluefog:devel
+$ sudo docker run -it --gpus all --privileged --network=host -v /mnt/share/ssh:/root/.ssh \
+   --mount type=bind,source="$(pwd)",target=/bluefog bluefog_gpu:devel
 $ /usr/sbin/sshd -p 40000
 ```
 In master:
