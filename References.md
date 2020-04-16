@@ -9,6 +9,8 @@
 2. Demystifying Parallel and Distributed Deep Learning ([Github](https://arxiv.org/abs/1802.09941))
 3. Prague: High-Performance Heterogeneity-Aware Asynchronous Decentralized Training (http://alchem.usc.edu/portal/static/download/prague.pdf)
 4. Technologies behind Distributed Deep Learning: AllReduce (https://tech.preferred.jp/en/blog/technologies-behind-distributed-deep-learning-allreduce/)
+5. Evaluating Modern GPU Interconnect: PCIe,
+NVLink, NV-SLI, NVSwitch and GPUDirect (https://arxiv.org/pdf/1903.04611.pdf)
 
 # Implementation/code related
 1. Horovod ([github](https://github.com/horovod/horovod))
