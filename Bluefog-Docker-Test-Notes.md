@@ -24,6 +24,24 @@ Remember to remove the devtest container if you need it
 $ sudo docker container rm bluefog_gpu_devtest
 ```
 
+### Nvidia Container Runtime
+The following error may pop up when running a docker container with GPUs.
+```
+docker: Error response from daemon: could not select device driver "" with capabilities: [[gpu]].
+```
+
+In order to properly run docker with GPUs, Nvidia container runtime needs to be installed using following commands for Ubuntu.
+```
+$ curl -s -L https://nvidia.github.io/nvidia-container-runtime/gpgkey | \
+    sudo apt-key add -
+  distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+$ curl -s -L https://nvidia.github.io/nvidia-container-runtime/$distribution/nvidia-container-runtime.list | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-runtime.list
+$ sudo apt-get update
+$ sudo apt-get install nvidia-container-runtime
+```
+More details can be found on [https://github.com/NVIDIA/nvidia-container-runtime](https://github.com/NVIDIA/nvidia-container-runtime) and [https://nvidia.github.io/nvidia-container-runtime](https://nvidia.github.io/nvidia-container-runtime).
+
 ## Run for testing under Docker Container (CPU)
 It takes a similar approach like GPU version:
 ```
