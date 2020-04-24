@@ -16,6 +16,7 @@ $ sudo docker build -t bluefog_gpu:devel . -f dockerfile.gpu.test
 Running the following command under root folder to mount the bluefog folder:
 ```
 $ sudo docker run --privileged -it --gpus all --name bluefog_gpu_devtest \
+   --network=host -v /mnt/share/ssh:/root/.ssh \
    --mount type=bind,source="$(pwd)",target=/bluefog bluefog_gpu:devel
 ```
 
@@ -50,6 +51,7 @@ $ sudo docker build -t bluefog_cpu:devel . -f dockerfile.cpu.test
 Running the following command under root folder to mount the bluefog folder:
 ```
 $ sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/bluefog \
+   --network=host -v /mnt/share/ssh:/root/.ssh \
    --name bluefog_cpu_devtest bluefog_cpu:devel
 ```
 
