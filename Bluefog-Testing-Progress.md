@@ -38,3 +38,18 @@ The symbol `S(multi)` means it succeeds on multiple machines case. `S(single)` m
 | 3 Collective Ops      |    Unknown  |  Unknown   | Unknown  | Unknown |
 | Neig. Collective Ops  |   N/A   |   N/A  |    N/A | N/A  |
 | One-Sided Comm.       |   N/A   |  N/A   |  N/A   | N/A |
+
+## Performance Benchmark
+
+We have several different modes to run:
+
+```bash
+# bluefog one-sided communication
+bfrun -np 4 python examples/pytorch_benchmark.py
+
+# bluefog neighbor ops
+bfrun -np 4 python examples/pytorch_benchmark.py --no-rma
+
+# horovod ring allreduce
+horovodrun -np 4 python examples/pytorch_benchmark.py --no-bluefog
+```
