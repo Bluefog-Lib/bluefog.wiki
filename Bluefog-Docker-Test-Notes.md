@@ -31,7 +31,7 @@ The following error may pop up when running a docker container with GPUs.
 docker: Error response from daemon: could not select device driver "" with capabilities: [[gpu]].
 ```
 
-In order to properly run docker with GPUs, Nvidia container runtime needs to be installed using following commands for Ubuntu.
+In order to properly run docker with GPUs, Nvidia container runtime needs to be installed using following commands for Ubuntu. Furthermore, the GPU driver is also required.
 ```
 $ curl -s -L https://nvidia.github.io/nvidia-container-runtime/gpgkey | \
     sudo apt-key add -
