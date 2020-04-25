@@ -40,6 +40,7 @@ $ curl -s -L https://nvidia.github.io/nvidia-container-runtime/$distribution/nvi
     sudo tee /etc/apt/sources.list.d/nvidia-container-runtime.list
 $ sudo apt-get update
 $ sudo apt-get install nvidia-container-runtime
+$ sudo service docker restart
 ```
 More details can be found on [https://github.com/NVIDIA/nvidia-container-runtime](https://github.com/NVIDIA/nvidia-container-runtime) and [https://nvidia.github.io/nvidia-container-runtime](https://nvidia.github.io/nvidia-container-runtime).
 
