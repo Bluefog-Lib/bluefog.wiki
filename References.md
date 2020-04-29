@@ -4,6 +4,7 @@
 3. MATCHA: Speeding Up Decentralized SGD via Matching Decomposition Sampling ([arxiv](https://arxiv.org/abs/1905.09435))
 4. EASGD: Deep learning with Elastic Averaging SGD ([arxiv](https://arxiv.org/abs/1412.6651.pdf))
 5. Parallel Algorithm ([PDF](https://www.cs.cmu.edu/~guyb/papers/BM04.pdf))
+6. Omnivore: An Optimizer for Multi-device Deep Learning on CPUs and GPUs([arxiv](https://arxiv.org/pdf/1606.04487.pdf))
 
 # System-related papers
 1. Efficient Processing of Deep Neural Networks ([link](http://eyeriss.mit.edu/2019_neurips_tutorial.pdf))
