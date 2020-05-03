@@ -45,11 +45,11 @@ We have several different modes to run:
 
 ```bash
 # bluefog one-sided communication
-bfrun -np 4 python examples/pytorch_benchmark.py
+bfrun -np 4 -H woker1:2,worker2:2 [-p xxx] python examples/pytorch_benchmark.py
 
 # bluefog neighbor ops
-bfrun -np 4 python examples/pytorch_benchmark.py --no-rma
+bfrun -np 4 -H woker1:2,worker2:2 [-p xxx] python examples/pytorch_benchmark.py --no-rma
 
 # horovod ring allreduce
-horovodrun -np 4 python examples/pytorch_benchmark.py --no-bluefog
+horovodrun -np 4 -H woker1:2,worker2:2 [-p xxx] python examples/pytorch_benchmark.py --no-bluefog
 ```
