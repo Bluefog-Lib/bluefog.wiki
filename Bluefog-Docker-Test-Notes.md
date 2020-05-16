@@ -1,9 +1,3 @@
-## Run on Single Machine
-```
-$ sudo docker run -it --gpus all bluefog:latest
-root@Gyes:/examples# bfrun -np 4 python pytorch_cifar10_resnet.py
-```
-
 ## Run for testing under Docker Container (GPU)
 **WARNING: you have to use privileged mode to run the docker, otherwise all win_ops would not be able to execute correctly.**
 
