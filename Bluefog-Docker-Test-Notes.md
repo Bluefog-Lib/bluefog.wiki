@@ -62,16 +62,39 @@ $ sudo docker container rm bluefog_cpu_devtest
 ```
 
 ## Run on Multiple Machines
-In slave:
+Assuming `machine1` is the master and `machine2` is the slave (it will also work vice versa), first check the ssh config in shared directory that will be mounted into the container later is correct:
 ```
-$ sudo docker run -it --gpus all --privileged --network=host -v /mnt/share/ssh:/root/.ssh \
-   --mount type=bind,source="$(pwd)",target=/bluefog bluefog_gpu:devel
-$ /usr/sbin/sshd -p 40000
+root@machine2$ sudo cat /mnt/share/ssh/config
+Host machine1
+    HostName xxx.xxx.xxx.xxx
+    User root
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    PubkeyAuthentication yes
 ```
+```
+root@machine1$ sudo cat /mnt/share/ssh/config
+Host machine2
+    HostName xxx.xxx.xxx.xxx
+    User root
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    PubkeyAuthentication yes
+```
+
+In machine2(slave), run the container and start ssh service in port 40000:
+```
+$ sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/bluefog \
+   --network=host -v /mnt/share/ssh:/root/.ssh \
+   --name bluefog_gpu_devtest bluefog_gpu:devel
+/examples# bash -c "/usr/sbin/sshd -p 40000; sleep infinity;"
+```
+**A note on using host network:**
+Doing so will lose the network isolation between the container and the host. As a result, opening ssh service on port 40000 should make the container accessible by directly ssh'ing the host at port 40000.
+
 In master:
 ```
-$ sudo docker run -it --gpus all --privileged --network=host -v /mnt/share/ssh:/root/.ssh  \
-   --mount type=bind,source="$(pwd)",target=/bluefog bluefog_gpu:devel
-$ ssh labg -p 40000 date
-$ bfrun -np 8 -H localhost:4,labg:4 -p 40000 python examples/pytorch_mnist.py {--epochs=3} {--no-bluefog}
+$sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/bluefog \
+   --network=host -v /mnt/share/ssh:/root/.ssh \
+   --name bluefog_gpu_devtest bluefog_gpu:devel
 ```
