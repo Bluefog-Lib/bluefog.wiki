@@ -14,9 +14,6 @@ Overall, our repository shares a very similar organization like [horovod](https:
 
 # Code Architecture
 The main project/code is located under `bluefog`, which is composed of two folders `common` and `torch` (now). We plan to support simple API at least for `pytorch` and `tensorflow` frameworks. So `torch` and `tensorflow` fold implement the adaptor for the tensor operations under pytorch and tensorflow respectively. `common` folder includes the common functions, such as MPI communication, Background processing thread, etc., because those operations are the same for any frameworks.
-![BytePS architecture](https://pic3.zhimg.com/80/v2-78e952158c2b84e00bbca483d8249e22_hd.jpg)
-
-*BytePS architecture, we shared a very similar architecture like them.*
 
 The core code consists of three parts of logics:
 1. Framework(pytorch/tensorflow) API
