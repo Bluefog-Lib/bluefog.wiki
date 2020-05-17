@@ -6,6 +6,8 @@
 5. Parallel Algorithm ([PDF](https://www.cs.cmu.edu/~guyb/papers/BM04.pdf))
 6. Omnivore: An Optimizer for Multi-device Deep Learning on CPUs and GPUs([arxiv](https://arxiv.org/pdf/1606.04487.pdf))
 7. Distributed Learning in the Non-Convex World: From Batch to Streaming Data, and Beyond ([arxiv](https://arxiv.org/abs/2001.04786)) 
+8. Communication Efficient Distributed Machine
+Learning with the Parameter Server ([pdf] http://www.cs.cmu.edu/~muli/file/parameter_server_nips14.pdf)
 
 # System-related papers
 1. Efficient Processing of Deep Neural Networks ([link](http://eyeriss.mit.edu/2019_neurips_tutorial.pdf))
