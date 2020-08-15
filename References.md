@@ -8,6 +8,7 @@
 7. Distributed Learning in the Non-Convex World: From Batch to Streaming Data, and Beyond ([arxiv](https://arxiv.org/abs/2001.04786)) 
 8. Communication Efficient Distributed Machine
 Learning with the Parameter Server ([pdf] http://www.cs.cmu.edu/~muli/file/parameter_server_nips14.pdf)
+9. Consensus and Cooperation in Networked Multi-Agent Systems([pdf](https://d1wqtxts1xzle7.cloudfront.net/26274435/reza-tac07.pdf?1345292121=&response-content-disposition=inline%3B+filename%3DConsensus_and_cooperation_in_networked_m.pdf&Expires=1597023062&Signature=INWWaXwn1WOzjRdtz-Y1AodQx67W1oLoJAwFOPTSQWzSvyvS13gAqIG~DJpLWFXqG8YL0aeKB7QXj-lXwyXjSVkRvSivu070K0rsvvwBOblskM~PkQc-zALs1~Ft9lxN~tKgR-jM~n7W2i7CxTOEtDKblTLQO7aXXhk67YdcyWTc7AKvDdIhBKRpcQXwlObsrAHsqWs-WVeBAt3xFhckJ9l~yDVTgKDrfpGtZ1kXX6cnyBcTWaExqR9qFxU5YISHarScf-PSD9oQs3NEgxB5PRnkIhEg62c5nP9EVOrlS8YaJPen5X8mytTcVWnm0u2M2EfkTTBNeJ-VGG6FZRdNiQ__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA))
 
 # System-related papers
 1. Efficient Processing of Deep Neural Networks ([link](http://eyeriss.mit.edu/2019_neurips_tutorial.pdf))
