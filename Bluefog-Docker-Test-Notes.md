@@ -82,6 +82,14 @@ $ sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/blu
    --name bluefog_gpu_devtest bluefog_gpu:devel
 /examples# bash -c "/usr/sbin/sshd -p 40000; sleep infinity;"
 ```
+The location of ssh folder can be differed from different machines. Another possible choice is:
+```
+$ sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/bluefog \
+   --network=host -v /etc/ssh:/root/.ssh \
+   --name bluefog_gpu_devtest bluefog_gpu:devel
+/examples# bash -c "/usr/sbin/sshd -p 40000; sleep infinity;"
+```
+
 **A note on using host network:**
 Doing so will lose the network isolation between the container and the host. As a result, opening ssh service on port 40000 should make the container accessible by directly ssh'ing the host at port 40000.
 
