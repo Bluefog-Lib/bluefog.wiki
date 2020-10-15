@@ -85,7 +85,7 @@ $ sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/blu
 The location of ssh folder can be differed from different machines. Another possible choice is:
 ```
 $ sudo docker run --privileged -it --mount type=bind,source="$(pwd)",target=/bluefog \
-   --network=host -v /etc/ssh:/root/.ssh \
+   --network=host -v ~/.ssh:/root/.ssh \
    --name bluefog_gpu_devtest bluefog_gpu:devel
 /examples# bash -c "/usr/sbin/sshd -p 40000; sleep infinity;"
 ```
