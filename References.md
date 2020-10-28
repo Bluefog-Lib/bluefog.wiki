@@ -23,7 +23,7 @@ NVLink, NV-SLI, NVSwitch and GPUDirect (https://arxiv.org/pdf/1903.04611.pdf)
 2. BytePS ([github](https://github.com/bytedance/byteps))
 3. Rabit  ([github](https://github.com/dmlc/rabit))
 4. Stochastic Gradient Push ([github](https://github.com/facebookresearch/stochastic_gradient_push))
-5. Pytorch DDP ([paper](https://arxiv.org/pdf/2006.15704.pdf), [code](https://github.com/pytorch/pytorch/blob/master/torch/nn/parallel/data_parallel.py))
+5. Pytorch DDP ([paper](https://arxiv.org/pdf/2006.15704.pdf), [code](https://github.com/pytorch/pytorch/blob/master/torch/nn/parallel/distributed.py))
 
 # GPU-Aware MPI
 1. OpenMPI FAQ ([Link](http://mvapich.cse.ohio-state.edu/userguide/gdr/#_multiple_gpu_multiple_hca))
