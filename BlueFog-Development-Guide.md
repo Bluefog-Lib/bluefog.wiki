@@ -1,6 +1,6 @@
 Please follow the listed steps to start the development. 
 
-## 0. Check your development environment. (No GPU version)
+## 0. Check your development environment.
 Due to limited time and the preliminary phase of this project, we didn't extensively test our project on the various environments. In order to avoid some potential pitfall, please make sure that `python>=3.7` and `gcc>=4.0` and supporting `std=C++11` in your development environment. We recommend using [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html) as python environment control.  Also, prefer to use Mac OS or Linux-base system. Lastly, we relied on the MPI implementation, please install `open-mpi>=4.0` [[Download](https://www.open-mpi.org/software/ompi/v4.0/) and [Instruction](https://www.open-mpi.org/faq/?category=building#easy-build)]. (MPI-CH may be fine but not fully tested yet.)
 
 First time to pull third_party submodules, please run:
@@ -16,12 +16,19 @@ In order to get full support of GPU, you have to install [CUDA](https://develope
 
 WARNING: Making sure that there is only one MPI implementation is installed on your machine. 
 
+**It is highly recommended to use NCCL instead of OpenMPI as GPU communication implementation. We require the NCCL>=2.7 since our implementation heavily relied on the new ncclSend and ncclRecv API introduced after version 2.7.**
+
 ## 1. Install the package locally
 Under the root folder, i.e. `python` folder, run the this command first.
 ```bash
 pip install -e . --verbose
 ```
 The -e means [“editable”](https://pip.pypa.io/en/stable/reference/pip_install/#editable-installs), so changes you make to files in the bluefog directory will take effect without reinstalling the package. In contrast, if you do python setup.py install, files will be copied from the bluefog directory to a directory of Python packages (often something like `/home/{USER}/anaconda3/lib/python3.7/site-packages/bluefog`). This means that changes you make to files in the bluefog directory will not have any effect.
+
+If your system installed with NCCL >= 2.7, you should install BLUEFOG with NCCl by following command:
+```bash
+BLUEFOG_WITH_NCCL=1 pip install -e . --verbose
+```
 
 ## 2. Build customer C extension (Optional)
 Note: By default, the above `pip install` command already included the building C extension step. Following is a more detailed explanation for that.
