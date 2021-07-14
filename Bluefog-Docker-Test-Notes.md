@@ -9,7 +9,7 @@ $ sudo docker build -t bluefog_gpu:devel . -f dockerfile.gpu.test
 Running the following command under root folder to mount the bluefog folder:
 ```
 $ sudo docker run --privileged -it --gpus all --name bluefog_gpu_devtest \
-   --network=host -v /mnt/share/ssh:/root/.ssh \
+   --network=host --shm-size=64g -v /mnt/share/ssh:/root/.ssh \
    --mount type=bind,source="$(pwd)",target=/bluefog bluefog_gpu:devel
 ```
 
